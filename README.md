@@ -131,6 +131,7 @@ Windows process and path fixes contributed by the upstream community (see [PR #1
 
 - [ByteSz](https://github.com/ByteSz) — added support for global and custom Windows Zed installation paths.
 - [somedeveloper00](https://github.com/somedeveloper00) — contributed the custom Zed path support used in the Windows discovery improvements.
+- [alanwalk](https://github.com/alanwalk) — added missing CHANGELOG.md.meta file.
 
 ## License
 
