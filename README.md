@@ -19,7 +19,9 @@ A Unity package by **[Doneref Studios](https://github.com/Doneref-Studios)** tha
 |----------|--------|
 | Windows  | ✅ Supported |
 | macOS    | ✅ Supported |
-| Linux    | ✅ Supported (Official, Flatpak, NixOS, Repo) |
+| Linux    | ✅ Supported (Official, Flatpak, NixOS, distro packages) |
+
+On Fedora, Zed installed from the [Terra](https://repos.fyralabs.com/terra$releasever) repository is detected automatically (`/usr/bin/zed` or `/usr/bin/zeditor`, depending on the package variant).
 
 ## Requirements
 

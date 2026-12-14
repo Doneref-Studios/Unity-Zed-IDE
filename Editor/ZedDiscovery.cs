@@ -19,22 +19,32 @@ namespace UnityZed
                 // [MacOS]
                 ("/Applications/Zed.app/Contents/MacOS/cli", TryGetVersionFromPlist),
                 ("/usr/local/bin/zed", null),
+                ("/usr/local/bin/zeditor", null),
+                ("/usr/local/bin/zed-editor", null),
 
                 // [Linux] (Flatpak)
                 ("/var/lib/flatpak/app/dev.zed.Zed/current/active/files/bin/zed", null),
+                ("/var/lib/flatpak/exports/bin/dev.zed.Zed", null),
+                (NPath.HomeDirectory.Combine(".local/share/flatpak/exports/bin/dev.zed.Zed"), null),
 
-                // [Linux] (Repo)
+                // [Linux] (Repo / package managers)
                 ("/usr/bin/zeditor", null),
+                ("/usr/bin/zed", null),
+                ("/usr/bin/zed-editor", null),
+                ("/usr/libexec/zed-editor", null),
 
                 // [Linux] (NixOS)
                 ("/run/current-system/sw/bin/zeditor", null),
+                ("/run/current-system/sw/bin/zed", null),
                 // [Linux] (NixOS HomeManager from Zed Flake)
                 ("/etc/profiles/per-user/linx/bin/zed", null),
                 // [Linux] (NixOS HomeManager from NixPkgs)
                 ("/etc/profiles/per-user/linx/bin/zeditor", null),
 
-                // [Linux] (Official Website)
+                // [Linux] (Official Website / user install)
                 (NPath.HomeDirectory.Combine(".local/bin/zed"), null),
+                (NPath.HomeDirectory.Combine(".local/bin/zeditor"), null),
+                (NPath.HomeDirectory.Combine(".local/bin/zed-editor"), null),
 
                 // [Windows] (Official Website - CLI Local Install)
                 (NPath.HomeDirectory.Combine("AppData/Local/Programs/Zed/bin/zed.exe"), null),
@@ -93,7 +103,16 @@ namespace UnityZed
             try
             {
                 var customPath = new NPath(editorPath);
-                if (customPath.FileExists() && customPath.FileNameWithoutExtension.StartsWith("zed", StringComparison.OrdinalIgnoreCase))
+                var fileName = customPath.FileName;
+                var fileNameWithoutExtension = customPath.FileNameWithoutExtension;
+                var looksLikeZed =
+                    fileNameWithoutExtension.StartsWith("zed", StringComparison.OrdinalIgnoreCase) ||
+                    fileNameWithoutExtension.StartsWith("zeditor", StringComparison.OrdinalIgnoreCase) ||
+                    fileNameWithoutExtension.StartsWith("zed-editor", StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(fileName, "dev.zed.Zed", StringComparison.OrdinalIgnoreCase) ||
+                    fileName.IndexOf("zed", StringComparison.OrdinalIgnoreCase) >= 0;
+
+                if (customPath.FileExists() && looksLikeZed)
                 {
                     installation = new()
                     {
